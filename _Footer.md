@@ -1,1 +1,1 @@
-copyright by Secretly, Greatly.
+NHN NEXT 개경프 은밀위대하게.
