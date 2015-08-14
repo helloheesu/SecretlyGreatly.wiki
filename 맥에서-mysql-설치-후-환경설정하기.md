@@ -15,3 +15,15 @@
 
 이 외에 [HomeBrew](http://brew.sh/)를 이용해 설치한 경우,   
 **2. 환경변수 설정하기**는 필요 없으나 **4. charset UTF-8로 바꾸기**에서 my.cnf가 기본적으로 존재하지 않으므로 `vi /etc/my.cnf` 등을 통해 새로 생성해주어야 했습니다.
+
+
+***
+
+# 이미 생성한 데이터베이스/테이블 charset utf8로 바꾸기
+```sql
+ALTER DATABASE 데이터베이스이름 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE 테이블이름 CONVERT TO CHARSET SET utf8;
+```
+### 참고링크
+- [데이터베이스 기본 charset 바꾸기](http://appletree.or.kr/blog/notes/mysql%EC%9D%98-%EA%B8%B0%EB%B3%B8-%EC%9D%B8%EC%BD%94%EB%94%A9default-encoding%EC%9D%84-utf8%EC%9C%BC%EB%A1%9C-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0/)
+- [모든 테이블과 컬럼 설정 바꾸기](http://devday.tistory.com/entry/MySQL%EC%97%90%EC%84%9C-%EC%9D%B4%EB%AF%B8-%EC%83%9D%EC%84%B1%EB%90%9C-DB-Database-%ED%85%8C%EC%9D%B4%EB%B8%94-Table-%EC%BB%AC%EB%9F%BC-Column%EC%9D%98-Character-Set-%EB%B3%80%EA%B2%BD%ED%95%98%EA%B8%B0)
