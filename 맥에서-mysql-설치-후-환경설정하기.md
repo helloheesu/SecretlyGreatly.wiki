@@ -8,7 +8,7 @@
    
 1. MySQL 설치하기
   * **2번링크 2.mysql 다운로드 ~ 4.점검** 참조. (새로 설치하는 경우 굳이 **1. 기존 인스톨된 mysql 삭제**는 따라할 필요 없음.)
-  * 현재 [공식 사이트](http://dev.mysql.com/downloads/mysql/)에서는 OS X 10.9(Mavericks)까지만 지원합니다. 10.10(Yosemite) 이후로는 [brew를 통해 설치](# HomeBrew를 통한 설치 (OS X 10.10(Yosemite) ~))합니다.
+  * 현재 [공식 사이트](http://dev.mysql.com/downloads/mysql/)에서는 OS X 10.9(Mavericks)까지만 지원합니다. 10.10(Yosemite) 이후로는 [brew를 통해 설치](#homebrew%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%84%A4%EC%B9%98-os-x-1010yosemite-)합니다.
 2. 환경변수 설정하기
   * **1번링크 1. MySQL 패치 설정하기!** 참조.
   * 터미널에서 mysql 설치 폴더 외의 경로에서도 `mysql` 명령어가 가능하도록 설정합니다.
