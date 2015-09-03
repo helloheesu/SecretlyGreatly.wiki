@@ -1,29 +1,29 @@
 맥에서 개발환경을 맞추기 위해 모두 MySQL을 설치했는데요, 혹시 후에 참조할 일이 또 있을까봐 문서로 정리해봤습니다.
 
-잘 정리된 블로그 글이 있어 링크를 첨부합니다.
+## 공식 사이트를 통해 .dmg로 설치 (~ OS X 10.9(Mavericks))
 
+잘 정리된 블로그 글이 있어 링크를 첨부합니다.
 * [1번 링크](http://mirwebma.tistory.com/5)
 * [2번 링크](http://nsnotification.blogspot.kr/2013/05/mac-osmountain-lion-mysql.html)   
    
-1. MySQL 설치하기 : **2번링크 2.mysql 다운로드 ~ 4.점검** 참조. (새로 설치하는 경우 굳이 **1. 기존 인스톨된 mysql 삭제**는 따라할 필요 없음.)
-2. 환경변수 설정하기 : **1번링크 1. MySQL 패치 설정하기!** 참조.
-3. root 사용자의 비밀번호 설정 : **2번링크 5. 터미널로 mysql 붙은 김에 할일** 참조.
-4. 기본 charset을 UTF-8로 바꾸기 : **2번링크 [mysql 을 UTF-8 환경으로 설정]** 참조.
-5. 이미 생성한 테이블과 데이터베이스의 charset 바꾸기 : [stackoverflow 답변](http://stackoverflow.com/questions/6115612/how-to-convert-an-entire-mysql-database-characterset-and-collation-to-utf-8#answer-6115705) 참조하여 ALTER DATABASE / ALTER TABLE.
+1. MySQL 설치하기
+  * **2번링크 2.mysql 다운로드 ~ 4.점검** 참조. (새로 설치하는 경우 굳이 **1. 기존 인스톨된 mysql 삭제**는 따라할 필요 없음.)
+  * 현재 [공식 사이트](http://dev.mysql.com/downloads/mysql/)에서는 OS X 10.9(Mavericks)까지만 지원합니다. 10.10(Yosemite) 이후로는 [brew를 통해 설치](# HomeBrew를 통한 설치 (OS X 10.10(Yosemite) ~))합니다.
+2. 환경변수 설정하기
+  * **1번링크 1. MySQL 패치 설정하기!** 참조.
+  * 터미널에서 mysql 설치 폴더 외의 경로에서도 `mysql` 명령어가 가능하도록 설정합니다.
+3. root 사용자의 비밀번호 설정
+  * **2번링크 5. 터미널로 mysql 붙은 김에 할일** 참조.
+  * mysql에서 root사용자는 처음에 비밀번호가 설정되어 있지 않습니다. 비밀번호를 설정합니다.
+4. 기본 charset을 UTF-8로 바꾸기
+  * **2번링크 [mysql 을 UTF-8 환경으로 설정]** 참조.
+  * 인코딩 설정을 해 주지 않으면, 한글이 다 깨집니다 ㅜㅜ.
+5. 이미 생성한 테이블과 데이터베이스의 charset 바꾸기
+  * [stackoverflow 답변](http://stackoverflow.com/questions/6115612/how-to-convert-an-entire-mysql-database-characterset-and-collation-to-utf-8#answer-6115705) 참조하여 ALTER DATABASE / ALTER TABLE.
+  * 기본 charset을 설정하기 전에 이미 데이터베이스와 테이블을 설정했다면, 위 글을 따라 데이터베이스와 테이블의 charset을 바꿔줍니다.
+  * 특정 컬럼만 설정할 수도 있습니다. [참고 링크](http://devday.tistory.com/entry/MySQL%EC%97%90%EC%84%9C-%EC%9D%B4%EB%AF%B8-%EC%83%9D%EC%84%B1%EB%90%9C-DB-Database-%ED%85%8C%EC%9D%B4%EB%B8%94-Table-%EC%BB%AC%EB%9F%BC-Column%EC%9D%98-Character-Set-%EB%B3%80%EA%B2%BD%ED%95%98%EA%B8%B0)
 
-***
-
-이 외에 [HomeBrew](http://brew.sh/)를 이용해 설치한 경우,   
+## HomeBrew를 통한 설치 (OS X 10.10(Yosemite) ~)
+* [HomeBrew](http://brew.sh/)를 이용해 설치한 경우, 
 **2. 환경변수 설정하기**는 필요 없으나 **4. charset UTF-8로 바꾸기**에서 my.cnf가 기본적으로 존재하지 않으므로 `vi /etc/my.cnf` 등을 통해 새로 생성해주어야 했습니다.
-
-
-***
-
-# 이미 생성한 데이터베이스/테이블 charset utf8로 바꾸기
-```sql
-ALTER DATABASE 데이터베이스이름 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
-ALTER TABLE 테이블이름 CONVERT TO CHARSET SET utf8;
-```
-### 참고링크
-- [데이터베이스 기본 charset 바꾸기](http://appletree.or.kr/blog/notes/mysql%EC%9D%98-%EA%B8%B0%EB%B3%B8-%EC%9D%B8%EC%BD%94%EB%94%A9default-encoding%EC%9D%84-utf8%EC%9C%BC%EB%A1%9C-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0/)
-- [모든 테이블과 컬럼 설정 바꾸기](http://devday.tistory.com/entry/MySQL%EC%97%90%EC%84%9C-%EC%9D%B4%EB%AF%B8-%EC%83%9D%EC%84%B1%EB%90%9C-DB-Database-%ED%85%8C%EC%9D%B4%EB%B8%94-Table-%EC%BB%AC%EB%9F%BC-Column%EC%9D%98-Character-Set-%EB%B3%80%EA%B2%BD%ED%95%98%EA%B8%B0)
+* [설치 참고 링크](http://blog.joefallon.net/2013/10/install-mysql-on-mac-osx-using-homebrew/)
