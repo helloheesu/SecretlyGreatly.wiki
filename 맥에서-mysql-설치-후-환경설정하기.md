@@ -24,6 +24,15 @@
   * 특정 컬럼만 설정할 수도 있습니다. [참고 링크](http://devday.tistory.com/entry/MySQL%EC%97%90%EC%84%9C-%EC%9D%B4%EB%AF%B8-%EC%83%9D%EC%84%B1%EB%90%9C-DB-Database-%ED%85%8C%EC%9D%B4%EB%B8%94-Table-%EC%BB%AC%EB%9F%BC-Column%EC%9D%98-Character-Set-%EB%B3%80%EA%B2%BD%ED%95%98%EA%B8%B0)
 
 ## HomeBrew를 통한 설치 (OS X 10.10(Yosemite) ~)
-* [HomeBrew](http://brew.sh/)를 이용해 설치한 경우, 
-**2. 환경변수 설정하기**는 필요 없으나 **4. charset UTF-8로 바꾸기**에서 my.cnf가 기본적으로 존재하지 않으므로 `vi /etc/my.cnf` 등을 통해 새로 생성해주어야 했습니다.
-* [설치 참고 링크](http://blog.joefallon.net/2013/10/install-mysql-on-mac-osx-using-homebrew/)
+1. [HomeBrew](http://brew.sh/) 설치
+2. mysql 설치 `$ brew install mysql`
+3. mysql 시작 `$ mysql.server start`
+4. root 비밀번호 설정 `$ mysql_secure_installation`
+  * `Would you like to setup VALIDATE PASSWORD plugin?` 할 때 `no` 하고 비밀번호 입력
+  * `Remove anonymous users?` : `no` 하면 `$ mysql -uroot`가 아니라 `$ mysql`만으로도 접속 가능.
+  * `Disallow root login remotely?` : localhost외에 다른 ip에서 root 아이디로 원격접속 가능하게 할지
+  * `Remove test database and access to it?` : mysql에 기본적으로 설정된 test 디비 삭제 여부
+  * `Reload privilege tables now?` : 하나라도 권한 변경을 했다면 `yes` 해서 하는 게 정신건강에 좋을 것입니다.
+5. `$ mysql -uroot -p`로 로그인하고, `> status;`로 charset 확인.
+  * 기본적으로 charset 4개가 모두 utf8이어서 그대로 두면 됨!
+  * 혹시나 latin등 다른 값이 있다면 위의 **4. charset UTF-8로 바꾸기** 따라하기. `my.cnf`가 기본적으로 존재하지 않으므로 `$ vi /etc/my.cnf` 등을 통해 새로 생성.
