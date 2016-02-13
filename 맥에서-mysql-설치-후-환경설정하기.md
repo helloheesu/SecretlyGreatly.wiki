@@ -36,3 +36,4 @@
 5. `$ mysql -uroot -p`로 로그인하고, `> status;`로 charset 확인.
   * 기본적으로 charset 4개가 모두 utf8이어서 그대로 두면 됨!
   * 혹시나 latin등 다른 값이 있다면 위의 **4. charset UTF-8로 바꾸기** 따라하기. `my.cnf`가 기본적으로 존재하지 않으므로 `$ vi /etc/my.cnf` 등을 통해 새로 생성.
+6. 데몬 실행 `$ brew services start mysql` ([참고](https://robots.thoughtbot.com/starting-and-stopping-background-services-with-homebrew))
