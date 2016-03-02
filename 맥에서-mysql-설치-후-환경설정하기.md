@@ -15,10 +15,10 @@
 2. mysql 설치 : `$ brew install mysql`
 3. mysql 시작 : `$ mysql.server start`
 4. root 비밀번호 설정 : `$ mysql_secure_installation`
-  * `Would you like to setup VALIDATE PASSWORD plugin?` 할 때 `no` 하고 비밀번호 입력
-  * `Remove anonymous users?` : `no` 하면 `$ mysql -uroot`가 아니라 `$ mysql`만으로도 접속 가능.
-  * `Disallow root login remotely?` : localhost외에 다른 ip에서 root 아이디로 원격접속 가능하게 할지
-  * `Remove test database and access to it?` : mysql에 기본적으로 설정된 test 디비 삭제 여부
+  * `Would you like to setup VALIDATE PASSWORD plugin?` : 비밀번호 가이드. 복잡한 비밀번호를 사용하도록 제한해주는 플러그인을 사용하려면 `yes`, ~~보안은 무시하고~~ 그냥 쓰던 비밀번호 제한받지 않고 쓰고 싶다면 `no`.
+  * `Remove anonymous users?` : 익명사용자 삭제할지/계속 사용할지 여부. `no` 하면 `$ mysql -uroot`가 아니라 `$ mysql`만으로도 접속 가능. `yes`하면 `-u` 옵션 필수.
+  * `Disallow root login remotely?` : localhost외에 다른 ip에서 root 아이디로 원격접속 가능하게 할지. `yes`하면 원겹접속 불가.
+  * `Remove test database and access to it?` : mysql에 기본적으로 설정된 test 디비 삭제 여부.
   * `Reload privilege tables now?` : 하나라도 권한 변경을 했다면 `yes` 해서 하는 게 정신건강에 좋을 것입니다.
 5. charset 설정 : `$ mysql -uroot -p`로 로그인하고, `> status;`로 charset 확인.
   * 기본적으로 charset 4개가 모두 utf8이어서 그대로 두면 됨!
